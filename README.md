@@ -22,6 +22,8 @@ Modeled after dedicated documentation repositories (`0SFS/docs`), this repositor
 - [ADR-010: Open-Source Reuse & Engineering Principles](architecture-decisions/ADR-010-open-source-reuse-and-engineering-principles.md)
 - [ADR-011: Native Interactive UI Preview, OSS Dev Infrastructure, Internal SSD Installation & SBM Manager Strategy](architecture-decisions/ADR-011-native-preview-internal-install-and-media-creator.md)
 - [ADR-012: Configurable Installation Profiles, Network Recovery, 0SFS-Style Modularity, SBM Manager Naming & First-Principles UX](architecture-decisions/ADR-012-profiles-network-recovery-modularity-and-ux.md)
+- [ADR-013: Modular Pluggable UEFI UIs, Headless SSH Remote Recovery, Shared `@g-ai/rc` Internet Pairing, and LAN OTA Updates](architecture-decisions/ADR-013-modular-ui-headless-ssh-remote-and-ota.md)
+- [ADR-014: Recovery Linux Naming, Zero-Bloat Demand-Paged Direct-Framebuffer GUI, Built-In Browser Remote Screen, UEFI Loading Feedback, and Internal NVMe Install Roadmap](architecture-decisions/ADR-014-recovery-linux-direct-fb-demand-verity-and-internal-install.md)
 
 ### Versioned Specifications (`specifications/`)
 - [Specifications Index & Versioning Policy](specifications/README.md)
@@ -36,6 +38,7 @@ Modeled after dedicated documentation repositories (`0SFS/docs`), this repositor
 ### Security, Hardware, Testing & Diagrams
 - [Threat Model & Safety Invariants](threat-model/README.md)
 - [Target Hardware Profiles & Experiments](hardware/target-hardware.md)
+- [HP Pavilion Gaming Laptop 16-a0xxx Bare-Metal Notes (`EXP-HW-HP01`)](hardware/hp-pavilion-16-baremetal-notes.md)
 - [Apple Silicon Boot Architecture](hardware/apple-silicon-boot-architecture.md)
 - [Engineering Targets, Testing Tiers & Benchmark Methodology](testing/benchmarks.md)
 - [Tiered Development Workflow & Quick-Start (`just`)](testing/development-workflow.md)

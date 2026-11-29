@@ -36,6 +36,14 @@ SBM Core asks the picker to start one discovered boot target on the next start b
 
 A valid request boots its target immediately, ahead of the default and fallback (§6 precedence 2), unless a local key is held. Any failed check leaves the picker in the interactive menu with no countdown and an on-screen explanation naming the problem (for example, the target is no longer present). The picker never substitutes another entry for a request it cannot honour.
 
+### Return to the picker and launch diagnostics
+
+Recovery Linux may use the reserved local target ID `sbm:picker` in a one-shot `LocalBootRequest` with no command-line preset. The picker applies the same attempt binding and consume-before-act rules, then opens the interactive menu without a countdown. The ID is never advertised as a launchable UEFI app or accepted as a remote boot target.
+
+Recovery Linux schedules the firmware to load the same Smart Boot Menu EFI app through `BootNext`. It resolves the loader on the verified boot ESP by GPT partition and EFI path. A generic drive option is insufficient to identify the loader.
+
+The boot ESP may contain two bounded JSON arrays under `EFI/sbm/state`: `boot-switcher.json` (Recovery Linux) and `boot-switcher-result.json` (UEFI). Each event contains `target_id`, nullable `request_id`, `stage`, `detail`, `component`, and nullable `timestamp_unix`. The request ID correlates the Linux request with the firmware result. `firmware_handoff` records the transition to StartImage. It does not confirm that the launched app or OS completed.
+
 ## 6. Boot Policies (`BootPolicy`)
 
 Stored atomically on the ESP (`\EFI\sbm\policy.json`) and optionally refreshed from `sbm-server`:

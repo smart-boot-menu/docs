@@ -45,6 +45,7 @@ All SBM verification, CI jobs, and release gates strictly separate three testing
 1. **Prioritize User-Perceived Latency:** Always report end-to-end wall-clock stages (`firmware_init -> uefi_entry -> discovery_done -> first_frame_painted -> network_check_done -> target_start_image`) rather than synthetic microbenchmarks.
 2. **Environment Recording:** Every benchmark artifact saved in `research/validation/evidence/` MUST record: exact git commits of all involved repos, host/guest CPU, QEMU version + accel (`hvf`/`kvm`/`tcg`) or physical hardware profile, firmware version (`edk2-stable202611` / U-Boot), disk backing type, display resolution, and `N ≥ 10` runs (reporting median p50, p95, and max). Single `N = 1` functional integration runs MUST be explicitly labeled as functional runs, not benchmarks.
 3. **Zero Silent Regressions:** CI enforces hard ceilings on EFI binary size, compressed `sbm-core` base size (0.0.3+), and boot-smoke timeouts on every PR.
+4. **Boot feedback.** After selecting Recovery Linux, leave input idle and check the frames at UKI verification, firmware handoff, and Linux startup. Verify the UI or a clear diagnostic appears without another keypress. Exercise a slow read or a missing Recovery Linux partition and verify that the displayed step and outcome match the operation. [ADR-014](../architecture-decisions/ADR-014-recovery-linux-direct-fb-demand-verity-and-internal-install.md#3-responsive-ui-and-boot-handoff)
 
 ---
 
